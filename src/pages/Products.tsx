@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +12,34 @@ import FreshGoatWhole from "../assets/Whole-Goat.jpg";
 import LambRibs from "../assets/lamb-ribs.jpg";
 import MincedMutton from "../assets/minced_mutton.jpg";
 
+// Images for Live Animals subcategories (replace with actual asset imports)
+import SheepImg from "../assets/male_sheep.jpg";
+import PottelImg from "../assets/male_sheep.jpg";
+import DhoodaImg from "../assets/male_sheep.jpg";
+import MekapthuImg from "../assets/male_goat.jpg";
+import MarkaImg from "../assets/lady_goat.jpg";
+import MekaImg from "../assets/lady_goat.jpg";
+
 const Products = () => {
+  const [selectedCategory, setSelectedCategory] = useState("All Products");
+
+  const categories = [
+    "All Products",
+    "Premium Cuts",
+    "Popular Cuts",
+    "Live Animals",
+    "Ground Meat",
+  ];
+
+ const liveAnimalsSubcategories = [
+  { name: "Sheep", image: SheepImg ,price: "₹300/kg"},
+  { name: "Pottel", image: PottelImg,price: "₹400/kg" },
+  { name: "Dhooda", image: DhoodaImg,price: "₹360/kg" },
+  { name: "Mekapthu", image: MekapthuImg ,price: "₹420/kg"},
+  { name: "Marka", image: MarkaImg,price: "₹360/kg" },
+  { name: "Meka", image: MekaImg ,price: "₹320/kg"},
+];
+
   const products = [
     {
       id: 1,
@@ -27,7 +55,7 @@ const Products = () => {
     {
       id: 2,
       name: "Lamb Shoulder",
-      category: "Premium Cuts", 
+      category: "Premium Cuts",
       price: "₹900/kg",
       image: LambShoulder,
       rating: 4.9,
@@ -81,7 +109,13 @@ const Products = () => {
     },
   ];
 
-  const categories = ["All Products", "Premium Cuts", "Popular Cuts", "Live Animals", "Ground Meat"];
+  // Filter products by category
+  const filteredProducts =
+    selectedCategory === "All Products"
+      ? products
+      : selectedCategory === "Live Animals"
+      ? [] // We'll show subcategories instead
+      : products.filter((p) => p.category === selectedCategory);
 
   return (
     <div className="min-h-screen bg-gradient-warm">
@@ -102,8 +136,9 @@ const Products = () => {
           {categories.map((category) => (
             <Button
               key={category}
-              variant={category === "All Products" ? "default" : "outline"}
-              className={category === "All Products" ? "bg-primary" : ""}
+              variant={selectedCategory === category ? "default" : "outline"}
+              onClick={() => setSelectedCategory(category)}
+              className={selectedCategory === category ? "bg-primary" : ""}
             >
               {category}
             </Button>
@@ -111,81 +146,96 @@ const Products = () => {
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {products.map((product) => (
-            <Card key={product.id} className="shadow-card hover:shadow-warm transition-shadow duration-300">
-              <CardContent className="p-0">
-                <div className="relative">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-48 object-cover rounded-t-lg"
-                  />
-                  {product.special && (
-                    <Badge className="absolute top-3 left-3 bg-accent text-accent-foreground">
-                      Special Offer
-                    </Badge>
-                  )}
-                  {!product.inStock && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-t-lg">
-                      <Badge variant="destructive">Out of Stock</Badge>
-                    </div>
-                  )}
-                </div>
-                
-                <div className="p-4">
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <Badge variant="secondary" className="text-xs mb-2">
-                        {product.category}
+      {selectedCategory === "Live Animals" ? (
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {liveAnimalsSubcategories.map((sub) => (
+      <Card key={sub.name} className="shadow-card hover:shadow-warm transition-shadow duration-300">
+        <CardContent className="p-0">
+          <div className="relative">
+            <img
+              src={sub.image}
+              alt={sub.name}
+              className="w-full h-48 object-cover rounded-t-lg"
+            />
+            <Badge className="absolute top-3 left-3 bg-accent text-accent-foreground">
+              Live Animal
+            </Badge>
+          </div>
+          <div className="p-4 flex items-center justify-between">
+            <h3 className="font-semibold text-lg text-foreground">{sub.name}</h3>
+            <p className="font-bold text-primary text-lg">{sub.price}</p>
+          </div>
+          <div className="p-4 pt-0">
+            <Button 
+              variant="default" 
+              size="sm"
+              className="bg-primary hover:bg-primary/90 w-full"
+            >
+              <ShoppingCart size={16} className="mr-2" />
+              Order Now
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    ))}
+  </div>
+) : 
+ (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProducts.map((product) => (
+              <Card key={product.id} className="shadow-card hover:shadow-warm transition-shadow duration-300">
+                <CardContent className="p-0">
+                  <div className="relative">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-48 object-cover rounded-t-lg"
+                    />
+                    {product.special && (
+                      <Badge className="absolute top-3 left-3 bg-accent text-accent-foreground">
+                        Special Offer
                       </Badge>
-                      <h3 className="font-semibold text-lg text-foreground">
-                        {product.name}
-                      </h3>
+                    )}
+                    {!product.inStock && (
+                      <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-t-lg">
+                        <Badge variant="destructive">Out of Stock</Badge>
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-start justify-between mb-2">
+                      <div>
+                        <Badge variant="secondary" className="text-xs mb-2">
+                          {product.category}
+                        </Badge>
+                        <h3 className="font-semibold text-lg text-foreground">{product.name}</h3>
+                      </div>
+                      <div className="text-right">
+                        <p className="font-bold text-primary text-lg">{product.price}</p>
+                      </div>
                     </div>
-                    <div className="text-right">
-                      <p className="font-bold text-primary text-lg">{product.price}</p>
+                    <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{product.description}</p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-1">
+                        <Star size={16} className="fill-yellow-400 text-yellow-400" />
+                        <span className="text-sm font-medium">{product.rating}</span>
+                      </div>
+                      <Button 
+                        variant="default" 
+                        size="sm"
+                        disabled={!product.inStock}
+                        className="bg-primary hover:bg-primary/90"
+                      >
+                        <ShoppingCart size={16} className="mr-2" />
+                        {product.inStock ? "Order Now" : "Notify Me"}
+                      </Button>
                     </div>
                   </div>
-                  
-                  <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
-                    {product.description}
-                  </p>
-                  
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      <Star size={16} className="fill-yellow-400 text-yellow-400" />
-                      <span className="text-sm font-medium">{product.rating}</span>
-                    </div>
-                    
-                    <Button 
-                      variant="default" 
-                      size="sm"
-                      disabled={!product.inStock}
-                      className="bg-primary hover:bg-primary/90"
-                    >
-                      <ShoppingCart size={16} className="mr-2" />
-                      {product.inStock ? "Order Now" : "Notify Me"}
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* CTA Section */}
-        <div className="text-center mt-12 p-8 bg-card rounded-lg shadow-card">
-          <h2 className="font-serif text-2xl font-bold text-foreground mb-4">
-            Looking for Something Special?
-          </h2>
-          <p className="text-muted-foreground mb-6">
-            Can't find what you're looking for? Contact us for custom cuts or special orders.
-          </p>
-          <Button variant="default" size="lg" className="bg-gradient-meat text-primary-foreground">
-            Contact for Special Orders
-          </Button>
-        </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

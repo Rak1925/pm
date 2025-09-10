@@ -30,22 +30,22 @@ const Index = () => {
 
   const testimonials = [
     {
-      name: "Rajesh Kumar",
+      name: "Pamu saicharan",
       rating: 5,
       comment: "Best quality meat in the city! Fresh, hygienic, and the taste is authentic. Been a customer for 5 years.",
-      location: "Old City"
+      location: "Old saptagiri colony"
     },
     {
-      name: "Priya Sharma", 
+      name: "Sunil Sainath Reddy", 
       rating: 5,
       comment: "Pochalu bhai always provides the freshest cuts. Perfect for our family gatherings and festivals.",
-      location: "Downtown"
+      location: "Shatavahana colony"
     },
     {
-      name: "Mohammed Ali",
+      name: "Veeragoni srinu",
       rating: 5,
       comment: "Excellent service and quality. The live animals are healthy and the meat preparation is top-notch.",
-      location: "Market Area"
+      location: "Vavilalapalli Area"
     }
   ];
 
